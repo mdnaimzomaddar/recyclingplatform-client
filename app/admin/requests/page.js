@@ -40,6 +40,9 @@ export default function Page() {
         <select className="select w-44" value={query.payment} onChange={(e) => change("payment", e.target.value)}>
           <option value="">All payments</option>{["UNPAID", "PENDING", "PAID", "FAILED"].map((s) => <option key={s}>{s}</option>)}
         </select>
+        <select className="select w-40" aria-label="Sort" onChange={(e) => change("sort", e.target.value)}>
+          <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+        </select>
       </div>
       {error && !open && <p className="alert alert-error">{error}</p>}
       {!data ? <div className="skeleton h-48" /> : (

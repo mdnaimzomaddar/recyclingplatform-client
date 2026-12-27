@@ -28,3 +28,10 @@ h1, h2, h3 { line-height: 1.15; }
 .lift { transition: transform .3s, box-shadow .3s; }
 .lift:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -18px #17583a66; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover, .lift:hover { transform: none; } }
+.dash { background: #f3f2ea; }
+.dash h1 { font-size: 2rem; }
+.dash .overflow-x-auto:has(> .table) { background: #fff; border-radius: 1.25rem; box-shadow: 0 10px 30px -22px #17583a80; }
+.dash thead { background: #eef2e6; }
+.dash tbody tr:hover { background: #f8f7f1; }
+.dash .input, .dash .select, .dash .textarea, .dash .file-input { background-color: #fff; }
+.dash form.rounded-box { background: #fff; }

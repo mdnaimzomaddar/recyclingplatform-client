@@ -9,10 +9,12 @@ export default function Page() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
+  const [oldest, setOldest] = useState(false);
   useEffect(() => { api("/api/operator/requests").then(setList).catch(() => setList([])); }, []);
   if (!list) return <div className="skeleton h-48" />;
 
   const found = list.filter((r) => `${r.requestNumber} ${r.customerName}`.toLowerCase().includes(search.toLowerCase()) && (!status || r.status === status));
+  if (oldest) found.reverse();
   const pages = Math.max(1, Math.ceil(found.length / 10));
 
   return (
@@ -24,6 +26,7 @@ export default function Page() {
           <option value="">All statuses</option>
           {["APPROVED", "SCHEDULED", "COLLECTED", "AWAITING_PAYMENT", "PAID", "COMPLETED"].map((s) => <option key={s}>{s}</option>)}
         </select>
+        <button className="btn" onClick={() => setOldest(!oldest)}>{oldest ? "Oldest first" : "Newest first"}</button>
       </div>
       <div className="overflow-x-auto">
         <table className="table">
