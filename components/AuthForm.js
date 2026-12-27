@@ -5,6 +5,7 @@ import { FaEnvelope, FaEye, FaEyeSlash, FaLock, FaPhone, FaRecycle, FaScaleBalan
 import { FcGoogle } from "react-icons/fc";
 import { authClient } from "@/lib/auth-client";
 import { homeFor } from "@/lib/roles";
+import { toast } from "react-toastify";
 
 const points = [
   [FaTruck, "Pickup from your door, on the day you choose"],
@@ -43,13 +44,16 @@ export default function AuthForm({ isRegister }) {
     const { error } = isRegister ? await authClient.signUp.email(form) : await authClient.signIn.email(form);
     if (error) {
       setError(error.message || "Please check your details and try again");
+      toast.error(error.message || "Please check your details");
       return setLoading(false);
     }
     const { data } = await authClient.getSession();
+    sessionStorage.setItem("flash", isRegister ? "Account created successfully" : "Logged in successfully");
     window.location.href = homeFor(data?.user.role);
   }
 
   async function google() {
+    sessionStorage.setItem("flash", "Logged in successfully");
     const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/go", errorCallbackURL: "/login?from=google" });
     if (error) setError(error.message || "Google sign-in is not available");
   }

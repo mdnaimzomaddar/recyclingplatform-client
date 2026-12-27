@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { upload } from "@/lib/upload";
+import { toast } from "react-toastify";
 
 export default function ProfileForm() {
   const { data } = authClient.useSession();
@@ -22,20 +23,32 @@ export default function ProfileForm() {
       const { error } = await authClient.updateUser({ name, phone, ...(image && { image }) });
       if (error) throw new Error(error.message);
       setMessage("Profile updated");
-    } catch (err) { setMessage(err.message); }
+      toast.success("Profile updated");
+    } catch (err) { 
+      setMessage(err.message);
+      toast.error(err.message); 
+    }
     setBusy(false);
   }
 
-  return (
-    <form onSubmit={save} className="max-w-md space-y-3">
-      <h1 className="text-3xl font-bold">My profile</h1>
-      {user.image && <img src={user.image} alt="" className="h-24 w-24 rounded-full object-cover" />}
-      <p className="opacity-70">{user.email} ({user.role})</p>
-      <label className="block">Full name<input name="name" defaultValue={user.name} required className="input w-full" /></label>
-      <label className="block">Phone<input name="phone" defaultValue={user.phone} required className="input w-full" /></label>
-      <label className="block">Photo (optional)<input type="file" name="image" accept="image/*" className="file-input w-full" /></label>
-      {message && <p role="status" className="alert">{message}</p>}
-      <button disabled={busy} className="btn btn-primary">{busy ? "Saving..." : "Save changes"}</button>
-    </form>
-  );
+return (
+  <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl bg-white shadow-lg">
+    <div className="h-32 bg-gradient-to-r from-primary to-[#2f7d55]" />
+    <div className="-mt-14 px-6 pb-8">
+      <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-accent text-4xl font-bold">
+        {user.image ? <img src={user.image} alt="" className="h-full w-full object-cover" /> : user.name?.[0]}
+      </div>
+      <h1 className="mt-3 text-2xl font-bold">{user.name}</h1>
+      <p className="opacity-70">{user.email}</p>
+      <span className="badge badge-primary mt-2 capitalize">{user.role}</span>
+      <form onSubmit={save} className="mt-6 grid gap-4 sm:grid-cols-2">
+        <label className="font-semibold">Full name<input name="name" defaultValue={user.name} required className="input mt-1 w-full" /></label>
+        <label className="font-semibold">Phone<input name="phone" defaultValue={user.phone} required className="input mt-1 w-full" /></label>
+        <label className="font-semibold sm:col-span-2">Photo (optional)<input type="file" name="image" accept="image/*" className="file-input mt-1 w-full" /></label>
+        {message && <p role="status" className="alert sm:col-span-2">{message}</p>}
+        <button disabled={busy} className="btn btn-primary sm:col-span-2">{busy ? "Saving..." : "Save changes"}</button>
+      </form>
+    </div>
+  </div>
+);
 }

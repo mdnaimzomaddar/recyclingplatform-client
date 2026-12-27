@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Bar, BarChart, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "@/lib/api";
+import { Banner, Cards } from "@/components/Charts";
 
 const colors = ["#17583a", "#f2c230", "#4f8f6b", "#c8763b", "#7a8c5c"];
 
@@ -24,12 +25,8 @@ export default function Page() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Overview</h1>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {cards.map(([label, value]) => (
-          <div key={label} className="rounded-box border border-base-300 p-4"><p className="text-sm">{label}</p><p className="text-3xl font-bold">{value}</p></div>
-        ))}
-      </div>
+      <Banner title="Operator overview" text="Your assigned work and collected weight." />
+      <Cards items={cards} />
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-box border border-base-300 p-4">
           <h2 className="font-bold">Collections per month</h2>

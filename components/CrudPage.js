@@ -2,6 +2,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { upload } from "@/lib/upload";
+import { toast } from "react-toastify";
 
 const PAGE = 8;
 export default function CrudPage({ title, fields, load, save, remove, extra }) {
@@ -26,6 +27,7 @@ export default function CrudPage({ title, fields, load, save, remove, extra }) {
       await refresh();
     } catch (e) {
       setMessage(e.message);
+      toast.error(e.message, { toastId: e.message });
     }
     setBusy(false);
   }

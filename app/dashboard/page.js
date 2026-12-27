@@ -21,7 +21,7 @@ export default function Page() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Overview</h1>
+      <Banner title="Your overview" text="Track your pickups and payments." />
       <Cards items={[
         ["Total requests", list.length], ["Pending", count("REQUESTED")], ["Scheduled", count("SCHEDULED")],
         ["Completed", count("COMPLETED")], ["Waste collected", `${weight.toFixed(1)} kg`], ["Amount paid", `৳${paid}`],

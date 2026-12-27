@@ -16,6 +16,7 @@ export default function Navbar() {
 
   async function logout() {
     await authClient.signOut();
+    toast.success("Logged out successfully");
     router.push("/login");
     router.refresh();
   }

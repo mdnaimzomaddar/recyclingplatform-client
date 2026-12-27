@@ -1,13 +1,28 @@
 "use client";
 import { Bar, BarChart, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-
+import { FaBoxesStacked, FaChartLine, FaClock, FaCircleCheck, FaRecycle, FaWallet } from "react-icons/fa6";
 const colors = ["#17583a", "#f2c230", "#4f8f6b", "#c8763b", "#7a8c5c", "#9b3f3f"];
 
+const icons = [FaBoxesStacked, FaClock, FaChartLine, FaCircleCheck, FaRecycle, FaWallet];
+
 export const Cards = ({ items }) => (
-  <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-    {items.map(([label, value]) => (
-      <div key={label} className="rounded-box border border-base-300 bg-white p-4"><p className="text-sm opacity-70">{label}</p><p className="text-3xl font-bold">{value}</p></div>
-    ))}
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {items.map(([label, value], i) => {
+      const Icon = icons[i % icons.length];
+      return (
+        <div key={label} className="lift flex items-center gap-4 rounded-3xl bg-white p-5">
+          <span className="rounded-2xl bg-base-200 p-4 text-xl text-primary"><Icon /></span>
+          <div><p className="text-sm opacity-60">{label}</p><p className="text-3xl font-extrabold">{value}</p></div>
+        </div>
+      );
+    })}
+  </div>
+);
+
+export const Banner = ({ title, text }) => (
+  <div className="rounded-3xl bg-gradient-to-r from-primary to-[#2f7d55] p-7 text-white">
+    <h1 className="font-bold">{title}</h1>
+    <p className="mt-1 text-white/80">{text}</p>
   </div>
 );
 

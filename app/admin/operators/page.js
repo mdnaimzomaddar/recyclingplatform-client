@@ -1,6 +1,7 @@
 "use client";
 import CrudPage from "@/components/CrudPage";
 import OperatorStats from "@/components/OperatorStats";
+import { toast } from "react-toastify";
 
 const fields = [
   { name: "name", label: "Full name" },
@@ -13,6 +14,7 @@ async function call(method, body, query = "") {
   const res = await fetch(`/api/operators${query}`, { method, body: body && JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok) throw new Error(data.message);
+  if (method !== "GET") toast.success(data.message);
   return data;
 }
 

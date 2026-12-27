@@ -15,7 +15,7 @@ export default function Page() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Overview</h1>
+      <Banner title="Admin overview" text="Requests, revenue and recycling at a glance." />
       <Cards items={[
         ["Customers", d.customers], ["Operators", d.operators], ["Total requests", total(d.statuses)],
         ["Pending", count("REQUESTED")], ["Scheduled", count("SCHEDULED")], ["Completed", count("COMPLETED")],

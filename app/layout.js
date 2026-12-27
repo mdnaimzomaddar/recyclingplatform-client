@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
+import Toasts from "@/components/Toasts"
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-head" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <ChatBot />
+        <Toasts />
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import PageHero from "@/components/PageHero";
 
 const values = [
   ["Easy to use", "Request, track and pay from one place."],
@@ -10,14 +11,15 @@ const values = [
 export default function About() {
   return (
     <div className="home">
+      <PageHero image="/aboutHero.png" label="About us" title="Making proper disposal the easy choice."
+        text="We bring collection to your door and record what happens to your waste." />
       <section className="wrap grid items-center gap-12 py-16 lg:grid-cols-2">
         <Reveal>
-          <p className="eyebrow">About us</p>
-          <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">Making proper disposal the easy choice.</h1>
-          <p className="mt-5 text-lg">Recyclable material often ends up in drains and open dumps because disposing of it properly takes effort. EcoCollect brings the collection to your door.</p>
-          <p className="mt-3">Our team reviews each request, assigns an operator and records what happens to the waste, so you can follow it from pickup to recycling.</p>
+          <h2 className="text-3xl font-bold">Why we started</h2>
+          <p className="mt-4">Recyclable material often ends up in drains and open dumps because disposing of it properly takes effort.</p>
+          <p className="mt-3">Our team reviews each request, assigns an operator and records the result, so you can follow it from pickup to recycling.</p>
         </Reveal>
-        <img src="/about.jpg" alt="Waste collection worker" className="h-96 w-full rounded-3xl object-cover" />
+        <img src="/about.jpg" alt="Waste collection" className="h-96 w-full rounded-3xl object-cover" />
       </section>
       <section className="bg-white py-16">
         <div className="wrap grid gap-6 md:grid-cols-3">
