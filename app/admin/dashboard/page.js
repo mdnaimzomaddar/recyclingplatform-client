@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { Cards, Chart } from "@/components/Charts";
+import { Banner, Cards, Chart } from "@/components/Charts";
 
 const total = (list, key = "value") => Math.round(list.reduce((a, x) => a + (x[key] || 0), 0) * 100) / 100;
 

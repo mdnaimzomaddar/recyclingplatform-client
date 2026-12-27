@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { Cards, Chart } from "@/components/Charts";
+import { Banner, Cards, Chart } from "@/components/Charts";
 import { Badge } from "@/components/RequestDetails";
 
 export default function Page() {
