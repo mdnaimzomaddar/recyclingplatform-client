@@ -89,6 +89,15 @@ export default function AuthForm({ isRegister }) {
             {show ? <FaEyeSlash /> : <FaEye />}
           </button>
         </Field>
+        {isRegister && (
+          <p className="rounded-box bg-base-200 p-3 text-sm">
+            This form creates a customer account. Want to work with us as an operator?{" "}
+            <a className="link link-primary font-semibold" href="mailto:hello@ecocollect.example?subject=Operator application">
+              Send us your name and phone number
+            </a>
+            , and our admin will set up your account.
+          </p>
+        )}
         {error && <p role="alert" className="alert alert-error alert-soft">{error}</p>}
         <button disabled={loading} className="btn btn-primary btn-lg w-full text-base">
           {loading ? <span className="loading loading-spinner" /> : isRegister ? "Create account" : "Log in"}
