@@ -5,6 +5,7 @@ import { FaBars, FaRecycle } from "react-icons/fa6";
 import { authClient } from "@/lib/auth-client";
 import { homeFor } from "@/lib/roles";
 import NotificationBell from "./NotificationBell";
+import { toast } from "react-toastify";
 
 const links = [["/", "Home"], ["/about", "About Us"], ["/services", "Services"], ["/waste-categories", "Categories"]];
 
